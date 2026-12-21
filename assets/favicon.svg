@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A mass-transferring binary, cartoon style: accretion disc + teardrop donor,
+       with decorative swooshes and sparkles. Transparent background. -->
+  <g fill="none" stroke-linecap="round" stroke-width="3">
+    <path d="M6 22 C14 9 32 5 46 11" stroke="#f58fb0"/>
+    <path d="M58 46 C50 57 33 60 19 54" stroke="#7cc4f8"/>
+  </g>
+  <ellipse cx="23" cy="35" rx="19" ry="8.500" fill="#f2a24a"/>
+  <ellipse cx="23" cy="33" rx="19" ry="7" fill="#ffd08a"/>
+  <circle cx="23" cy="32.800" r="3" fill="#fff" stroke="#f2a24a" stroke-width="1.200"/>
+  <path d="M39 33.500 C44.500 25 50 22 55.500 24.500 C61.500 27.500 61.500 39.500 55.500 42.500 C50 45 44.500 42 39 33.500Z" fill="#6fb6f5"/>
+  <path d="M54 9 L55.600 13.400 L60 15 L55.600 16.600 L54 21 L52.400 16.600 L48 15 L52.400 13.400Z" fill="#ffc94d"/>
+  <path d="M9 44 L10.200 47.300 L13.500 48.500 L10.200 49.700 L9 53 L7.800 49.700 L4.500 48.500 L7.800 47.300Z" fill="#f58fb0"/>
+</svg>

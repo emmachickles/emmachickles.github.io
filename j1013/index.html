@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1012">
+<script>
+  (function(){ try{ var t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); }catch(e){} })();
+</script>
+<link rel="stylesheet" href="../assets/object.css">
+<title>ATLAS J1013&minus;4516 &middot; Emma Chickles</title>
+<meta name="description" content="ATLAS J1013-4516: an eclipsing pair of white dwarfs that orbit every 8.56 minutes while one feeds the other, and a strong future LISA gravitational-wave source.">
+<meta property="og:title" content="ATLAS J1013&minus;4516: an eclipsing 8.56-minute binary">
+<meta property="og:description" content="Two white dwarfs orbiting every 8.56 minutes while one feeds the other. Chickles et al. 2026, ApJ.">
+<meta property="og:image" content="https://emmachickles.github.io/assets/j1013/hero_dark.jpg">
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <a href="../">&larr; Emma Chickles</a>
+  <div class="theme" role="group" aria-label="Colour theme">
+    <button type="button" data-theme-set="auto" title="Follow this device's setting">Auto</button>
+    <button type="button" data-theme-set="light">Light</button>
+    <button type="button" data-theme-set="dark">Dark</button>
+  </div>
+</div>
+
+<span class="badge">Discovery &middot; The Astrophysical Journal, 2026</span>
+<h1>ATLAS J1013&minus;4516: two white dwarfs that orbit every 8.56 minutes</h1>
+<p class="lede">One white dwarf is stripping helium from the other. We see the orbit almost
+  edge-on, so each star passes in front of the other once per orbit, and those eclipses let us
+  time the orbit well enough to watch it shrink.</p>
+
+<figure>
+  <video src="../assets/j1013/hero_dark.mp4" poster="../assets/j1013/hero_dark.jpg" autoplay loop muted playsinline preload="metadata"
+         aria-label="Animation: a teardrop-shaped donor star and a disc around a compact accretor orbit each other, seen nearly edge-on. Beneath them the light curve shows a deep dip each time the donor passes in front of the disc."></video>
+  <figcaption>The binary through one orbit, with the measured <em>g</em>-band brightness
+    (green) and the model fit (orange) below. The shapes are the same surface mesh that
+    produces the model light curve; only the colours and glow are artistic.</figcaption>
+</figure>
+
+<hr>
+
+<section>
+  <h2>Why it matters</h2>
+  <p>Binaries this compact lose orbital energy to gravitational waves, and LISA will detect
+    thousands of them across the Galaxy. For most, LISA alone will not measure how fast the orbit
+    is changing. Systems that are also timed with telescopes tie the gravitational-wave signal to
+    real masses and to the physics of mass transfer.</p>
+  <p>ATLAS J1013&minus;4516 turned up as a periodic signal in ATLAS survey light curves of Gaia
+    white dwarf candidates. A decade of ATLAS and Gaia photometry, plus high-speed eclipse timing,
+    shows the period getting shorter by
+    <span class="hi">(1.60 &plusmn; 0.07) &times; 10<sup>&minus;12</sup> seconds per second</span>.
+    Because mass is flowing between the stars, that rate reflects both gravitational-wave losses
+    and how the donor star responds to losing mass.</p>
+</section>
+
+<hr>
+
+<section>
+  <h2>Key numbers</h2>
+  <table class="facts">
+    <tr><th>Orbital period</th><td>8.56 minutes</td></tr>
+    <tr><th>Period change</th><td>&minus;(1.60 &plusmn; 0.07) &times; 10<sup>&minus;12</sup> s/s
+      <br><small>about 0.05 milliseconds shorter each year</small></td></tr>
+    <tr><th>Type</th><td>AM CVn: a white dwarf accreting helium through a disc</td></tr>
+    <tr><th>Geometry</th><td>mass ratio &asymp; 0.15, inclination &asymp; 83.5&deg;
+      <br><small>from the light-curve model; primary and secondary eclipses</small></td></tr>
+    <tr><th>Brightness</th><td>Gaia <em>G</em> = 19.51</td></tr>
+    <tr><th>Gravitational waves</th><td>predicted LISA signal-to-noise &gt; 10 in four years</td></tr>
+    <tr><th>Data</th><td>ATLAS and Gaia survey photometry; ULTRACAM on the NTT;
+      proto-Lightspeed and LLAMAS on Magellan</td></tr>
+  </table>
+</section>
+
+<hr>
+
+<section>
+  <h2>The system to scale</h2>
+  <figure>
+    <img src="../assets/j1013/geometry_diagram.png" loading="lazy"
+         alt="Top-down diagram to scale: a large accretion disc around the accretor, a teardrop-shaped donor filling its Roche lobe, and a thin stream joining them.">
+    <figcaption>The system to scale, in units of the separation between the two stars. The disc
+      fills most of the space around the accretor, which is too small to draw.</figcaption>
+  </figure>
+</section>
+
+<hr>
+
+<section>
+  <h2>Paper, data and code</h2>
+  <p class="cite">Chickles, E., et al. 2026, <em>An eclipsing 8.56-minute orbital period
+    mass-transferring binary</em>, The Astrophysical Journal, 1000, 237.</p>
+  <div class="btns">
+    <a href="https://arxiv.org/abs/2601.07925">arXiv</a>
+    <a href="https://ui.adsabs.harvard.edu/abs/arXiv:2601.07925">ADS</a>
+    <a href="https://github.com/emmachickles/atlasj101342.5-451656.8-data">Data &amp; pipeline</a>
+    <a href="https://github.com/emmachickles/blender_binaries">Animation code</a>
+    <a href="https://github.com/emmachickles/j1013-gaia-epoch-photometry">Gaia epoch photometry</a>
+  </div>
+</section>
+
+<hr>
+<footer>
+  Emma Torres Chickles &middot; Cambridge, MA &middot;
+  <a href="mailto:echickle@mit.edu">echickle@mit.edu</a><br>
+  <a href="../">Home</a> &middot; source on
+  <a href="https://github.com/emmachickles/emmachickles.github.io">GitHub</a>.
+</footer>
+</div>
+<script src="../assets/object.js"></script>
+</body>
+</html>

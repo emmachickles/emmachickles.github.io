@@ -8,7 +8,7 @@
 <meta property="og:title" content="Emma Chickles">
 <meta property="og:description" content="MIT Physics PhD candidate. GPU-scale machine learning searches of stellar light curves for ultracompact binary stars, and diagnostics for what those models actually learn.">
 <meta property="og:image" content="https://emmachickles.github.io/assets/card_starspot.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#11088;</text></svg>">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1012">
 <script>
@@ -88,11 +88,13 @@
   }
   nav.anchors a{color:var(--muted)}
   nav.anchors a:hover{color:var(--acc)}
-  .themebtn{
-    margin-left:auto; border:0; background:none; padding:4px 2px;
-    color:var(--muted); font:inherit; font-size:.93rem; cursor:pointer;
-  }
-  .themebtn:hover{color:var(--acc); text-decoration:underline}
+  .theme{margin-left:auto; display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden}
+  .theme button{border:0; background:none; padding:4px 10px; font:inherit; font-size:.82rem;
+                color:var(--muted); cursor:pointer; line-height:1.4}
+  .theme button + button{border-left:1px solid var(--line)}
+  .theme button:hover{color:var(--acc)}
+  .theme button[aria-pressed="true"]{background:var(--line); color:var(--ink); font-weight:600}
+  @media (max-width:700px){ .theme button{padding:7px 12px; font-size:.86rem} }
 
   /* ---------------- sections ---------------- */
   section{padding:6px 0 2px}
@@ -138,6 +140,10 @@
   :root[data-theme="dark"]  .entry video.fig-dark{display:block}
 
 
+  /* Whole-frame animations (object pages): show the full frame instead of cropping. */
+  .entry video.contain{object-fit:contain; background:#02030a}
+  .entry video.contain.fig-light{background:#fff}
+
   .entry h3{
     margin:0 0 6px; font-size:1.05rem; line-height:1.35;
     color:var(--ink); font-weight:650;
@@ -168,7 +174,13 @@
     .entry{grid-template-columns:1fr; gap:14px}
     .news li{flex-direction:column; gap:0}
     .news .when{flex:none}
+    nav.anchors{row-gap:10px}
+    nav.anchors a{padding:4px 0}
+    .btns a{padding:6px 12px; font-size:.88rem}
+    .hero h1{font-size:1.75rem}
   }
+  html, body{overflow-x:hidden}
+  img, video{max-width:100%}
 </style>
 </head>
 <body>
@@ -199,12 +211,16 @@
 
 <nav class="anchors">
   <a href="#news">News</a><span class="sep">/</span>
+  <a href="#discoveries">Discoveries</a><span class="sep">/</span>
   <a href="#research">Research</a><span class="sep">/</span>
+  <a href="#outreach">Outreach</a><span class="sep">/</span>
   <a href="#publications">Publications</a><span class="sep">/</span>
   <a href="#about">About</a>
-  <button class="themebtn" id="themebtn" type="button"
-          aria-label="Switch between light and dark theme">Theme:
-    <span id="themelabel">Auto</span></button>
+  <div class="theme" role="group" aria-label="Colour theme">
+    <button type="button" data-theme-set="auto" title="Follow this device's setting">Auto</button>
+    <button type="button" data-theme-set="light">Light</button>
+    <button type="button" data-theme-set="dark">Dark</button>
+  </div>
 </nav>
 
 <hr>
@@ -220,12 +236,73 @@
       <span><em>Template Matching, Not Time Learning</em> accepted at the AI4Physics workshop
         @ ICML 2026.</span></li>
     <li><span class="when">2026</span>
-      <span>An eclipsing 8.56-minute orbital period mass-transferring binary published in
-        <em>ApJ</em>.</span></li>
+      <span><a href="j1013/">An eclipsing 8.56-minute orbital period mass-transferring
+        binary</a> published in <em>ApJ</em>.</span></li>
+    <li><span class="when">Sep 2025</span>
+      <span>Showed the <a href="https://emmachickles.github.io/ztf-embedding-demo/">ZTF
+        light-curve embedding explorer</a> at the MIT Generative AI Impact Consortium (MGAIC)
+        Symposium.</span></li>
     <li><span class="when">2025</span>
-      <span>A gravitational-wave&ndash;detectable Type Ia supernova progenitor published in
-        <em>ApJ</em>.</span></li>
+      <span><a href="j1138/">A gravitational-wave&ndash;detectable Type Ia supernova
+        progenitor</a> published in <em>ApJ</em>.</span></li>
   </ul>
+</section>
+
+<hr>
+
+<!-- ==================== discoveries ==================== -->
+<section id="discoveries">
+  <h2>Discoveries</h2>
+
+  <article class="entry">
+    <a href="j1013/">
+      <video class="contain" src="assets/j1013/hero_dark.mp4" poster="assets/j1013/hero_dark.jpg"
+             autoplay loop muted playsinline preload="metadata"
+             aria-label="Animation: a donor star and a disc around a compact accretor orbit each other nearly edge-on, above a light curve with a deep eclipse each orbit."></video>
+    </a>
+    <div>
+      <span class="badge">ApJ 2026</span>
+      <h3><a href="j1013/">ATLAS J1013&minus;4516: two white dwarfs that orbit every 8.56
+        minutes</a></h3>
+      <p class="who">An eclipsing, mass-transferring binary found in ATLAS light curves of Gaia
+        white dwarf candidates.</p>
+      <p>One white dwarf is stripping helium from the other, and we see the orbit edge-on. A
+        decade of eclipse timing shows the period shrinking by
+        <span class="hi">(1.60 &plusmn; 0.07) &times; 10<sup>&minus;12</sup> s/s</span>, set by
+        gravitational waves and the donor's response to mass loss. LISA should detect it with a
+        signal-to-noise above 10.</p>
+      <div class="btns">
+        <a href="j1013/">Object page</a>
+        <a href="https://arxiv.org/abs/2601.07925">Paper</a>
+        <a href="https://github.com/emmachickles/atlasj101342.5-451656.8-data">Data</a>
+        <a href="https://github.com/emmachickles/blender_binaries">Animation code</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="entry">
+    <a href="j1138/">
+      <video class="contain fig-light" src="assets/j1138/model_light.mp4" poster="assets/j1138/model_light.jpg"
+             autoplay loop muted playsinline preload="metadata"
+             aria-label="Animation: a model of a tidally stretched donor star beside a thin disc, above a light curve that rises and falls twice per orbit."></video>
+      <video class="contain fig-dark" src="assets/j1138/model_dark.mp4" poster="assets/j1138/model_dark.jpg"
+             autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>
+    </a>
+    <div>
+      <span class="badge">ApJ 2025</span>
+      <h3><a href="j1138/">ATLAS J1138&minus;5139: a candidate Type Ia supernova progenitor
+        that LISA will detect</a></h3>
+      <p class="who">A 28-minute double white dwarf binary, already transferring mass.</p>
+      <p>A carbon&ndash;oxygen white dwarf of about <span class="hi">one solar mass</span> is
+        accreting from a helium-core companion. Within a few million years it will either explode
+        as a normal Type Ia supernova or settle into stable mass transfer, and it is closer to
+        merger than any previously identified candidate progenitor.</p>
+      <div class="btns">
+        <a href="j1138/">Object page</a>
+        <a href="https://arxiv.org/abs/2411.19916">Paper</a>
+      </div>
+    </div>
+  </article>
 </section>
 
 <hr>
@@ -293,6 +370,29 @@
   </article>
 
   <article class="entry">
+    <a href="https://emmachickles.github.io/ztf-embedding-demo/">
+      <img src="assets/card_embedding.jpg" loading="lazy"
+           alt="Scatter plot of about 25,000 variable stars in a learned two-dimensional embedding, coloured by variability type, with the types forming distinct regions.">
+    </a>
+    <div>
+      <span class="badge">Interactive &middot; shown at MGAIC 2025</span>
+      <h3><a href="https://emmachickles.github.io/ztf-embedding-demo/">ZTF light-curve embedding
+        explorer</a></h3>
+      <p class="who">What a self-supervised transformer learned from ZTF light curves, in the
+        browser.</p>
+      <p>Each point is one of <span class="hi">25,565</span> periodic variable stars, placed by
+        the model's learned representation. Click a star to see its raw or phase-folded light
+        curve and where it sits on the Gaia HR diagram, and recolour the map by class, period,
+        magnitude or noise score to see what the representation picked up from physics and what
+        from the survey.</p>
+      <div class="btns">
+        <a href="https://emmachickles.github.io/ztf-embedding-demo/">Open the demo</a>
+        <a href="https://github.com/emmachickles/ztf-embedding-demo">Code</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="entry">
     <a href="https://emmachickles.github.io/ztf-pocket/">
       <img class="fig-light" src="assets/card_period_light.jpg" alt="Periodogram and phase-folded light curves showing several candidate periods that fit the same data almost equally well.">
       <img class="fig-dark" loading="lazy" src="assets/card_period.jpg" alt="">
@@ -310,6 +410,39 @@
         <a href="https://emmachickles.github.io/ztf-pocket/">ZTF pocket</a>
         <a href="https://emmachickles.github.io/ztf-embedding-demo/">Embedding demo</a>
         <a href="https://github.com/emmachickles/blender_binaries">Blender binaries</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<hr>
+
+<!-- ==================== outreach ==================== -->
+<section id="outreach">
+  <h2>Outreach</h2>
+
+  <article class="entry">
+    <a href="https://github.com/emmachickles/planetarium-dome-tools/tree/winter-ball-show">
+      <video class="contain" src="assets/planetarium/geminids.mp4" poster="assets/planetarium/geminids.jpg"
+             autoplay loop muted playsinline preload="metadata"
+             aria-label="Animation: a circular all-sky view over Cambridge on the Geminid peak night, with labelled constellations and meteors streaking away from Gemini."></video>
+    </a>
+    <div>
+      <span class="badge">Planetarium &middot; Dec 2026</span>
+      <h3><a href="https://github.com/emmachickles/planetarium-dome-tools/tree/winter-ball-show">Under
+        the Geminids: a fulldome show for a portable planetarium</a></h3>
+      <p class="who">Made for the MIT Astrophysics Winter Ball, on the MIT Kavli Institute's
+        inflatable dome.</p>
+      <p>Fulldome movies of the real sky over Cambridge: the evening's planets and
+        constellations, the Geminid meteor shower at its peak rate, star trails around Polaris,
+        and the solar system from above. A longer storyboarded show flies out from the Harvard
+        Bridge to Jupiter, the Orion Nebula and the cosmic web. Built on
+        <a href="https://github.com/pablomerc/planetarium-dome-tools">Pablo Mercader's
+        dome tools</a>.</p>
+      <div class="btns">
+        <a href="https://github.com/emmachickles/planetarium-dome-tools/tree/winter-ball-show">Code</a>
+        <a href="https://github.com/emmachickles/planetarium-dome-tools/blob/winter-ball-show/outputs/winter_ball/show/STORYBOARD.md">Storyboard</a>
+        <a href="https://emmachickles.github.io/under-the-geminids/">Winter Ball page</a>
       </div>
     </div>
   </article>
@@ -336,9 +469,13 @@
 
   <article class="entry nofig">
     <div>
-      <h3>An eclipsing 8.56-minute orbital period mass-transferring binary</h3>
+      <h3><a href="https://arxiv.org/abs/2601.07925">An eclipsing 8.56-minute orbital period
+        mass-transferring binary</a></h3>
       <p class="who">Chickles, E., et al. &mdash; The Astrophysical Journal (2026)</p>
       <div class="btns">
+        <a href="https://arxiv.org/abs/2601.07925">arXiv</a>
+        <a href="https://ui.adsabs.harvard.edu/abs/arXiv:2601.07925">ADS</a>
+        <a href="j1013/">Object page</a>
         <a href="https://github.com/emmachickles/atlasj101342.5-451656.8-data">Data &amp; pipeline</a>
       </div>
     </div>
@@ -346,8 +483,14 @@
 
   <article class="entry nofig">
     <div>
-      <h3>A gravitational-wave&ndash;detectable Type Ia supernova progenitor</h3>
+      <h3><a href="https://arxiv.org/abs/2411.19916">A gravitational-wave&ndash;detectable Type Ia
+        supernova progenitor</a></h3>
       <p class="who">Chickles, E., et al. &mdash; The Astrophysical Journal (2025)</p>
+      <div class="btns">
+        <a href="https://arxiv.org/abs/2411.19916">arXiv</a>
+        <a href="https://ui.adsabs.harvard.edu/abs/arXiv:2411.19916">ADS</a>
+        <a href="j1138/">Object page</a>
+      </div>
     </div>
   </article>
 
@@ -394,27 +537,25 @@
     });
   })();
 
-  // Toggle light/dark and remember it. With no stored choice the page follows the
-  // operating system, which is why the button reports "Auto".
+  // Theme: Auto follows the operating system; Light/Dark are remembered on this device.
   (function(){
     var root = document.documentElement,
-        btn  = document.getElementById('themebtn'),
-        lab  = document.getElementById('themelabel'),
-        mq   = window.matchMedia('(prefers-color-scheme: dark)');
-    function stored(){ try{ return localStorage.getItem('theme'); }catch(e){ return null; } }
-    function effective(){ return stored() || (mq.matches ? 'dark' : 'light'); }
+        btns = document.querySelectorAll('[data-theme-set]');
+    function stored(){ try{ var t = localStorage.getItem('theme'); return (t === 'light' || t === 'dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
     function render(){
       var s = stored();
-      lab.textContent = s ? (s === 'dark' ? 'Dark' : 'Light') : 'Auto';
-      btn.setAttribute('aria-pressed', effective() === 'dark' ? 'true' : 'false');
+      btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === s ? 'true' : 'false'); });
     }
-    btn.addEventListener('click', function(){
-      var next = effective() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try{ localStorage.setItem('theme', next); }catch(e){}
-      render();
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var v = b.getAttribute('data-theme-set');
+        try{
+          if (v === 'auto'){ localStorage.removeItem('theme'); root.removeAttribute('data-theme'); }
+          else { localStorage.setItem('theme', v); root.setAttribute('data-theme', v); }
+        }catch(e){ if (v === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', v); }
+        render();
+      });
     });
-    mq.addEventListener('change', function(){ if(!stored()) render(); });
     render();
   })();
 </script>
