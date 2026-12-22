@@ -34,34 +34,22 @@
   edge-on, so each star passes in front of the other once per orbit, and those eclipses let us
   time the orbit well enough to watch it shrink.</p>
 
-<figure>
-  <video src="../assets/j1013/hero_dark.mp4" poster="../assets/j1013/hero_dark.jpg" autoplay loop muted playsinline preload="metadata"
-         aria-label="Animation: a teardrop-shaped donor star and a disc around a compact accretor orbit each other, seen nearly edge-on. Beneath them the light curve shows a deep dip each time the donor passes in front of the disc."></video>
-  <figcaption>The binary through one orbit, with the measured <em>g</em>-band brightness
-    (green) and the model fit (orange) below. The shapes are the same surface mesh that
-    produces the model light curve; only the colours and glow are artistic.</figcaption>
-</figure>
-
-<hr>
-
-<section>
-  <h2>Why it matters</h2>
-  <p>Binaries this compact lose orbital energy to gravitational waves, and LISA will detect
-    thousands of them across the Galaxy. For most, LISA alone will not measure how fast the orbit
-    is changing. Systems that are also timed with telescopes tie the gravitational-wave signal to
-    real masses and to the physics of mass transfer.</p>
-  <p>ATLAS J1013&minus;4516 turned up as a periodic signal in ATLAS survey light curves of Gaia
-    white dwarf candidates. A decade of ATLAS and Gaia photometry, plus high-speed eclipse timing,
-    shows the period getting shorter by
-    <span class="hi">(1.60 &plusmn; 0.07) &times; 10<sup>&minus;12</sup> seconds per second</span>.
-    Because mass is flowing between the stars, that rate reflects both gravitational-wave losses
-    and how the donor star responds to losing mass.</p>
-</section>
-
-<hr>
-
-<section>
-  <h2>Key numbers</h2>
+<div class="cols lead">
+  <figure>
+    <div class="player">
+      <video class="fig-light" src="../assets/j1013/hero_light.mp4" poster="../assets/j1013/hero_light.jpg" muted playsinline loop controls preload="metadata"
+             aria-label="Animation: a teardrop-shaped donor star and a disc around a white dwarf orbit each other, seen nearly edge-on, with labels on each part. Beneath them the light curve shows a deep dip each time the donor passes in front of the disc."></video>
+      <video class="fig-dark" src="../assets/j1013/hero_dark.mp4" poster="../assets/j1013/hero_dark.jpg" muted playsinline loop controls preload="metadata"
+             aria-label="Animation: a teardrop-shaped donor star and a disc around a white dwarf orbit each other, seen nearly edge-on, with labels on each part. Beneath them the light curve shows a deep dip each time the donor passes in front of the disc."></video>
+    </div>
+    <figcaption>The binary through two orbits, with the measured <em>g</em>-band brightness
+      (green) and the model fit (orange) below. The shapes are the same surface mesh that
+      produces the model light curve; the colours and labels are added, the gas stream is drawn
+      slightly enlarged so it can be seen, and the hot spot is drawn on the stretch of the disc
+      rim where the model places it.</figcaption>
+  </figure>
+  <section>
+    <h2>Key numbers</h2>
   <table class="facts">
     <tr><th>Orbital period</th><td>8.56 minutes</td></tr>
     <tr><th>Period change</th><td>&minus;(1.60 &plusmn; 0.07) &times; 10<sup>&minus;12</sup> s/s
@@ -74,18 +62,64 @@
     <tr><th>Data</th><td>ATLAS and Gaia survey photometry; ULTRACAM on the NTT;
       proto-Lightspeed and LLAMAS on Magellan</td></tr>
   </table>
-</section>
+  </section>
+</div>
+
+<hr>
+
+<div class="cols even">
+  <section>
+    <h2>Why it matters</h2>
+  <p>Binaries this compact lose orbital energy to gravitational waves, and LISA will detect
+    thousands of them across the Galaxy. For most, LISA alone will not measure how fast the orbit
+    is changing. Systems that are also timed with telescopes tie the gravitational-wave signal to
+    real masses and to the physics of mass transfer.</p>
+  <p>ATLAS J1013&minus;4516 turned up as a periodic signal in ATLAS survey light curves of Gaia
+    white dwarf candidates. A decade of ATLAS and Gaia photometry, plus high-speed eclipse timing,
+    shows the period getting shorter by
+    <span class="hi">(1.60 &plusmn; 0.07) &times; 10<sup>&minus;12</sup> seconds per second</span>.
+    Because mass is flowing between the stars, that rate reflects both gravitational-wave losses
+    and how the donor star responds to losing mass.</p>
+  </section>
+  <section>
+    <h2>The system to scale</h2>
+    <figure class="plain">
+      <img class="fig-light" src="../assets/j1013/scale_light.png" width="1640" height="980" loading="lazy"
+           alt="Top-down diagram to scale: a large accretion disc around the white dwarf, a teardrop-shaped donor star, a short gas stream joining them and the hot spot where the stream meets the disc rim.">
+      <img class="fig-dark" src="../assets/j1013/scale_dark.png" width="1640" height="980" loading="lazy" alt="" aria-hidden="true">
+      <figcaption>The disc fills most of the space around the white dwarf, which is too small
+        to draw at this scale.</figcaption>
+    </figure>
+  </section>
+</div>
 
 <hr>
 
 <section>
-  <h2>The system to scale</h2>
-  <figure>
-    <img src="../assets/j1013/geometry_diagram.png" loading="lazy"
-         alt="Top-down diagram to scale: a large accretion disc around the accretor, a teardrop-shaped donor filling its Roche lobe, and a thin stream joining them.">
-    <figcaption>The system to scale, in units of the separation between the two stars. The disc
-      fills most of the space around the accretor, which is too small to draw.</figcaption>
-  </figure>
+  <h2>Where the light comes from</h2>
+  <div class="cols vids">
+    <figure>
+    <div class="player">
+      <video class="fig-light" src="../assets/j1013/components_light.mp4" poster="../assets/j1013/components_light.jpg" muted playsinline loop controls preload="metadata"
+             aria-label="Animation: the same edge-on model, with the light curve split into the contributions of the disc, the donor star, the hot spot and the white dwarf."></video>
+      <video class="fig-dark" src="../assets/j1013/components_dark.mp4" poster="../assets/j1013/components_dark.jpg" muted playsinline loop controls preload="metadata"
+             aria-label="Animation: the same edge-on model, with the light curve split into the contributions of the disc, the donor star, the hot spot and the white dwarf."></video>
+    </div>
+      <figcaption>The model light curve split into its parts. The disc gives most of the light, so
+        the deep dip is the donor covering the disc. The hot spot, where the gas stream meets the
+        disc, brightens the second half of the orbit.</figcaption>
+    </figure>
+    <figure>
+    <div class="player">
+      <video class="fig-light" src="../assets/j1013/topdown_light.mp4" poster="../assets/j1013/topdown_light.jpg" muted playsinline loop controls preload="metadata"
+             aria-label="Animation: the binary seen from above the orbit. The donor star circles the disc, joined to it by a gas stream that ends in a hot spot on the disc rim; an arrow marks the direction to Earth."></video>
+      <video class="fig-dark" src="../assets/j1013/topdown_dark.mp4" poster="../assets/j1013/topdown_dark.jpg" muted playsinline loop controls preload="metadata"
+             aria-label="Animation: the binary seen from above the orbit. The donor star circles the disc, joined to it by a gas stream that ends in a hot spot on the disc rim; an arrow marks the direction to Earth."></video>
+    </div>
+      <figcaption>The same orbit seen from above, with our line of sight fixed to the right. The
+        eclipse happens when the donor crosses between the disc and Earth.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <hr>
