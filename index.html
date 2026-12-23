@@ -11,15 +11,6 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1012">
-<script>
-  // Applied before first paint so the page never flashes the wrong theme.
-  (function(){
-    try{
-      var t = localStorage.getItem('theme');
-      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-    }catch(e){}
-  })();
-</script>
 <style>
   /* ------------------------------------------------------------------
      Single-column academic layout: content left-aligned in a ~820px
@@ -164,6 +155,26 @@
   }
   .btns a:hover{border-color:var(--acc); color:var(--acc); text-decoration:none}
 
+  /* ---------------- demos: one uniform card per demo ---------------- */
+  .demos-note{margin:-6px 0 16px; font-size:.95rem; color:var(--muted); max-width:62ch}
+  .demos{display:grid; grid-template-columns:repeat(4,1fr); gap:18px 16px}
+  .demo{display:block; color:var(--body)}
+  .demo:hover{text-decoration:none}
+  .demo img{width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:top center;
+            border:1px solid var(--line); border-radius:5px; background:var(--thumbbg); display:block}
+  .demo:hover img{border-color:var(--acc)}
+  .demo b{display:block; margin:8px 0 2px; color:var(--ink); font-weight:650; font-size:.93rem; line-height:1.3}
+  .demo:hover b{color:var(--acc)}
+  .demo span{display:block; font-size:.84rem; line-height:1.45; color:var(--muted)}
+  .demo img.fig-dark{display:none}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .demo img.fig-light{display:none}
+    :root:not([data-theme="light"]) .demo img.fig-dark{display:block}
+  }
+  :root[data-theme="dark"] .demo img.fig-light{display:none}
+  :root[data-theme="dark"] .demo img.fig-dark{display:block}
+  @media (max-width:700px){ .demos{grid-template-columns:repeat(2,1fr); gap:16px 12px} }
+
   .about p{max-width:68ch; margin:0 0 14px}
   footer{padding:28px 0 60px; color:var(--muted); font-size:.87rem}
 
@@ -182,6 +193,9 @@
   html, body{overflow-x:hidden}
   img, video{max-width:100%}
 </style>
+<!-- Shared colours, fonts and theme choice for this site and every demo under it. -->
+<link rel="stylesheet" href="/assets/kit.css">
+<script src="/assets/kit.js" data-bar="off"></script>
 </head>
 <body>
 <div class="wrap">
@@ -213,6 +227,7 @@
   <a href="#news">News</a><span class="sep">/</span>
   <a href="#discoveries">Discoveries</a><span class="sep">/</span>
   <a href="#research">Research</a><span class="sep">/</span>
+  <a href="#demos">Demos</a><span class="sep">/</span>
   <a href="#outreach">Outreach</a><span class="sep">/</span>
   <a href="#publications">Publications</a><span class="sep">/</span>
   <a href="#about">About</a>
@@ -256,9 +271,11 @@
 
   <article class="entry">
     <a href="j1013/">
-      <video class="contain" src="assets/j1013/hero_dark.mp4" poster="assets/j1013/hero_dark.jpg"
-             autoplay loop muted playsinline preload="metadata"
+      <video class="contain fig-light" src="assets/j1013/hero_light.mp4" poster="assets/j1013/hero_light.jpg"
+             loop muted playsinline preload="metadata"
              aria-label="Animation: a donor star and a disc around a compact accretor orbit each other nearly edge-on, above a light curve with a deep eclipse each orbit."></video>
+      <video class="contain fig-dark" src="assets/j1013/hero_dark.mp4" poster="assets/j1013/hero_dark.jpg"
+             loop muted playsinline preload="metadata" aria-hidden="true"></video>
     </a>
     <div>
       <span class="badge">ApJ 2026</span>
@@ -283,10 +300,10 @@
   <article class="entry">
     <a href="j1138/">
       <video class="contain fig-light" src="assets/j1138/model_light.mp4" poster="assets/j1138/model_light.jpg"
-             autoplay loop muted playsinline preload="metadata"
+             loop muted playsinline preload="metadata"
              aria-label="Animation: a model of a tidally stretched donor star beside a thin disc, above a light curve that rises and falls twice per orbit."></video>
       <video class="contain fig-dark" src="assets/j1138/model_dark.mp4" poster="assets/j1138/model_dark.jpg"
-             autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>
+             loop muted playsinline preload="metadata" aria-hidden="true"></video>
     </a>
     <div>
       <span class="badge">ApJ 2025</span>
@@ -315,11 +332,11 @@
     <a href="https://emmachickles.github.io/inversebench-timedomain/">
       <video class="fig-light" src="assets/teaser_starspot_light.mp4"
              poster="assets/teaser_starspot_light_poster.jpg"
-             autoplay loop muted playsinline preload="metadata"
+             loop muted playsinline preload="metadata"
              aria-label="Animation: two stars rotate side by side, one with a dark spot in its northern hemisphere and one with the spot mirrored to the south. The light curves traced beneath them are identical."></video>
       <video class="fig-dark" src="assets/teaser_starspot.mp4"
              poster="assets/teaser_starspot_poster.jpg"
-             autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>
+             loop muted playsinline preload="metadata" aria-hidden="true"></video>
     </a>
     <div>
       <span class="badge">Best Visualization &middot; IAIFI 2026</span>
@@ -391,28 +408,65 @@
       </div>
     </div>
   </article>
+</section>
 
-  <article class="entry">
-    <a href="https://emmachickles.github.io/ztf-pocket/">
-      <img class="fig-light" src="assets/card_period_light.jpg" alt="Periodogram and phase-folded light curves showing several candidate periods that fit the same data almost equally well.">
-      <img class="fig-dark" loading="lazy" src="assets/card_period.jpg" alt="">
+<hr>
+
+<!-- ==================== demos ==================== -->
+<section id="demos">
+  <h2>Demos</h2>
+  <p class="demos-note">Things to try in a browser, on a laptop or a phone. They share this
+    page's light or dark setting, and nothing moves until you ask it to.</p>
+  <div class="demos">
+    <a class="demo" href="/inversebench-timedomain/explorers/starspot/">
+      <img class="fig-light" src="assets/demos/starspot_light.jpg" width="640" height="400" loading="lazy" alt="">
+      <img class="fig-dark" src="assets/demos/starspot_dark.jpg" width="640" height="400" loading="lazy" alt="">
+      <b>Paint a star</b>
+      <span>Paint spots on a star, then randomise everything its light curve cannot see. The light curve does not move.</span>
     </a>
-    <div>
-      <span class="badge">Interactive</span>
-      <h3><a href="https://emmachickles.github.io/ztf-pocket/">Explorers you can poke at</a></h3>
-      <p class="who">Dependency-free browser tools for inspecting what a model actually
-        learned.</p>
-      <p>An embedding explorer coloured by class, period, amplitude and periodic strictness; a
-        26k-star map of survey data with ultracompact binaries injected into it; an interactive
-        HR diagram; and playable periodograms where you can watch a period search pick the wrong
-        answer.</p>
-      <div class="btns">
-        <a href="https://emmachickles.github.io/ztf-pocket/">ZTF pocket</a>
-        <a href="https://emmachickles.github.io/ztf-embedding-demo/">Embedding demo</a>
-        <a href="https://github.com/emmachickles/blender_binaries">Blender binaries</a>
-      </div>
-    </div>
-  </article>
+    <a class="demo" href="/inversebench-timedomain/explorers/period/">
+      <img class="fig-light" src="assets/demos/period_light.jpg" width="640" height="400" loading="lazy" alt="">
+      <img class="fig-dark" src="assets/demos/period_dark.jpg" width="640" height="400" loading="lazy" alt="">
+      <b>Alias explorer</b>
+      <span>Thin out a real survey's observations and watch several different periods fit the data almost equally well.</span>
+    </a>
+    <a class="demo" href="/ztf-embedding-demo/">
+      <img class="fig-light" src="assets/demos/embedding_light.jpg" width="640" height="400" loading="lazy" alt="">
+      <img class="fig-dark" src="assets/demos/embedding_dark.jpg" width="640" height="400" loading="lazy" alt="">
+      <b>ZTF embedding explorer</b>
+      <span>25,565 variable stars placed by what a transformer learned. Click one for its light curve and HR-diagram position.</span>
+    </a>
+    <a class="demo" href="/ztf-embedding-demo/series/">
+      <img class="fig-light" src="assets/demos/series_light.jpg" width="640" height="400" loading="lazy" alt="">
+      <img class="fig-dark" src="assets/demos/series_dark.jpg" width="640" height="400" loading="lazy" alt="">
+      <b>Does the model read time?</b>
+      <span>A short series: how to tell an encoder that reads a star's period from one that recalls its class.</span>
+    </a>
+    <a class="demo" href="/ztf-embedding-demo/period-landscape/">
+      <img class="fig-light" src="assets/demos/landscape_light.jpg" width="640" height="400" loading="lazy" alt="">
+      <img class="fig-dark" src="assets/demos/landscape_dark.jpg" width="640" height="400" loading="lazy" alt="">
+      <b>Why gradient period search fails</b>
+      <span>Run gradient descent on a period search and watch it stall or slide onto an alias.</span>
+    </a>
+    <a class="demo" href="/ztf-pocket/">
+      <img class="fig-light" src="assets/demos/pocket_light.jpg" width="640" height="400" loading="lazy" alt="">
+      <img class="fig-dark" src="assets/demos/pocket_dark.jpg" width="640" height="400" loading="lazy" alt="">
+      <b>ZTF in your pocket</b>
+      <span>Phone-sized explorers: the embedding map, survey data in the wild, an HR diagram and playable periodograms.</span>
+    </a>
+    <a class="demo" href="/j1013/">
+      <img class="fig-light" src="assets/demos/j1013_light.jpg" width="640" height="400" loading="lazy" alt="">
+      <img class="fig-dark" src="assets/demos/j1013_dark.jpg" width="640" height="400" loading="lazy" alt="">
+      <b>ATLAS J1013&minus;4516</b>
+      <span>An animated model of two white dwarfs that orbit every 8.56 minutes, drawn from the light-curve fit.</span>
+    </a>
+    <a class="demo" href="/j1138/">
+      <img class="fig-light" src="assets/demos/j1138_light.jpg" width="640" height="400" loading="lazy" alt="">
+      <img class="fig-dark" src="assets/demos/j1138_dark.jpg" width="640" height="400" loading="lazy" alt="">
+      <b>ATLAS J1138&minus;5139</b>
+      <span>An animated model of a 28-minute binary, a candidate Type Ia supernova progenitor.</span>
+    </a>
+  </div>
 </section>
 
 <hr>
@@ -424,7 +478,7 @@
   <article class="entry">
     <a href="https://github.com/emmachickles/planetarium-dome-tools/tree/winter-ball-show">
       <video class="contain" src="assets/planetarium/geminids.mp4" poster="assets/planetarium/geminids.jpg"
-             autoplay loop muted playsinline preload="metadata"
+             loop muted playsinline preload="metadata"
              aria-label="Animation: a circular all-sky view over Cambridge on the Geminid peak night, with labelled constellations and meteors streaking away from Gemini."></video>
     </a>
     <div>
@@ -529,34 +583,21 @@
 </div>
 
 <script>
-  // Honour a stated preference for reduced motion: a paused video shows its poster.
+  // Nothing moves until asked: a thumbnail animation plays while the cursor is over its card and
+  // stops when the cursor leaves. On touch screens, and when reduced motion is requested, it
+  // stays on its poster frame; the linked page has its own play control.
   (function(){
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.querySelectorAll('.entry video').forEach(function(v){
-      v.removeAttribute('autoplay'); v.removeAttribute('loop'); v.pause();
+    var hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches,
+        calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.entry').forEach(function(card){
+      var vids = Array.prototype.slice.call(card.querySelectorAll('video'));
+      if (!vids.length) return;
+      vids.forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); });
+      if (!hover || calm) return;
+      function cur(){ for (var i = 0; i < vids.length; i++) if (vids[i].offsetParent !== null) return vids[i]; return vids[0]; }
+      card.addEventListener('mouseenter', function(){ var p = cur().play(); if (p && p.catch) p.catch(function(){}); });
+      card.addEventListener('mouseleave', function(){ vids.forEach(function(v){ v.pause(); }); });
     });
-  })();
-
-  // Theme: Auto follows the operating system; Light/Dark are remembered on this device.
-  (function(){
-    var root = document.documentElement,
-        btns = document.querySelectorAll('[data-theme-set]');
-    function stored(){ try{ var t = localStorage.getItem('theme'); return (t === 'light' || t === 'dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
-    function render(){
-      var s = stored();
-      btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === s ? 'true' : 'false'); });
-    }
-    btns.forEach(function(b){
-      b.addEventListener('click', function(){
-        var v = b.getAttribute('data-theme-set');
-        try{
-          if (v === 'auto'){ localStorage.removeItem('theme'); root.removeAttribute('data-theme'); }
-          else { localStorage.setItem('theme', v); root.setAttribute('data-theme', v); }
-        }catch(e){ if (v === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', v); }
-        render();
-      });
-    });
-    render();
   })();
 </script>
 </body>

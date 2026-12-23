@@ -1,26 +1,5 @@
-// Shared behaviour for the per-object pages: theme toggle + reduced-motion handling.
+// Shared behaviour for the per-object pages: the animation players. Theme handling lives in kit.js.
 (function(){
-  (function(){
-  var root = document.documentElement,
-      btns = document.querySelectorAll('[data-theme-set]');
-  function stored(){ try{ var t = localStorage.getItem('theme'); return (t === 'light' || t === 'dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
-  function render(){
-    var s = stored();
-    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === s ? 'true' : 'false'); });
-  }
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var v = b.getAttribute('data-theme-set');
-      try{
-        if (v === 'auto'){ localStorage.removeItem('theme'); root.removeAttribute('data-theme'); }
-        else { localStorage.setItem('theme', v); root.setAttribute('data-theme', v); }
-      }catch(e){ if (v === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', v); }
-      render();
-    });
-  });
-  render();
-})();
-
   // Animations: nothing moves until asked. On a laptop the animation plays while the cursor is
   // over it; a click (or a tap on a phone) pauses and resumes. It stops by itself after ORBITS
   // loops. Without JavaScript the videos keep their native controls.
@@ -65,7 +44,5 @@
     label();
   });
   // Changing theme swaps which video is shown: stop everything so a hidden one never keeps playing.
-  document.querySelectorAll('[data-theme-set]').forEach(function(b){
-    b.addEventListener('click', function(){ setTimeout(function(){ players.forEach(function(p){ p.pause(); p.label(); }); }, 30); });
-  });
+  document.addEventListener('ec-theme', function(){ setTimeout(function(){ players.forEach(function(p){ p.pause(); p.label(); }); }, 30); });
 })();
