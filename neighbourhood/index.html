@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1012">
+<link rel="stylesheet" href="/assets/kit.css">
+<script src="/assets/kit.js" data-demo="Where they live" data-max="1180px"></script>
+<title>Where they live &middot; Emma Chickles</title>
+<meta name="description" content="Two ultracompact binaries placed among the white dwarfs near the Sun: on the sky, in space and by colour and brightness, with live eclipse clocks.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+h1{font-size:28px;line-height:1.2;margin:6px 0 8px;color:var(--ink);letter-spacing:-.01em}
+h2{font-size:15px;margin:0;color:var(--ink)}
+p{margin:0 0 12px}
+a{color:var(--acc)}
+.lede{max-width:760px;color:var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+.chip{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--bg);color:var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip[aria-pressed="true"]{background:var(--panel);border-color:var(--ink);color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.panel header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.panel header span{font-size:12.5px;color:var(--muted)}
+.panel .cap{font-size:13px;color:var(--muted);padding:8px 12px 10px;margin:0;border-top:1px solid var(--line)}
+.sky{grid-column:1 / -1}
+#aladin{width:100%;height:460px;background:#000}
+.cv{position:relative;background:var(--bg)}
+canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+#space{cursor:grab}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:12.5px;padding:3px 9px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.info{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:14.5px}
+.info b{color:var(--ink)}
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.clock{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel)}
+.clock h3{margin:0 0 2px;font-size:16px;color:var(--ink)}
+.clock .sub{font-size:13px;color:var(--muted);margin-bottom:10px}
+.big{font-family:var(--mono);font-size:30px;color:var(--ink);letter-spacing:.01em}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:8px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.clock dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:13.5px}
+.clock dt{color:var(--muted)}
+.clock dd{margin:0;color:var(--body);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);max-width:820px;margin-top:12px}
+section{margin-top:34px}
+section>h2{font-size:20px;margin-bottom:6px}
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  #aladin{height:300px}
+  .clocks{grid-template-columns:1fr}
+  .clock dl{grid-template-columns:1fr}
+  .clock dd{margin-bottom:6px}
+  h1{font-size:23px}
+  .big{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Where they live</h1>
+<p class="lede">I look for rare pairs of white dwarfs that orbit each other in minutes. This page puts two of
+them in context: among the 16,437 white dwarfs that Gaia has mapped within 100 parsecs (326 light-years) of the
+Sun. Pick an object, or tap any dot, and all three views follow.</p>
+
+<div class="chips" id="chips"></div>
+
+<div class="grid">
+  <div class="panel sky">
+    <header><h2>On the sky</h2>
+      <div class="seg" id="skyseg">
+        <button type="button" data-fov="all" aria-pressed="true">All sky</button>
+        <button type="button" data-fov="zoom" aria-pressed="false">Zoom in</button>
+      </div></header>
+    <div id="aladin"></div>
+    <p class="cap">Real survey images, shown with Aladin Lite from the CDS in Strasbourg (the whole sky from the Digitized
+      Sky Survey; the close-ups of my two systems from the deeper DECaPS survey). Small dots are the nearby
+      white dwarfs. They are spread evenly because they are close; my two systems are several times farther away
+      and sit near the band of the Milky Way.</p>
+  </div>
+
+  <div class="panel">
+    <header><h2>By colour and brightness</h2><span id="cmdnote">238,345 stars within 100 pc</span></header>
+    <div class="cv"><canvas id="cmd"></canvas></div>
+    <p class="cap">Each star placed by its colour (blue to red) and its true brightness. Ordinary stars form the
+      diagonal band; white dwarfs are the faint strip below it.</p>
+  </div>
+
+  <div class="panel">
+    <header><h2>In space</h2>
+      <div class="seg" id="spaceseg">
+        <button type="button" data-r="100" aria-pressed="false">100 pc</button>
+        <button type="button" data-r="1000" aria-pressed="true">1,000 pc</button>
+      </div></header>
+    <div class="cv"><canvas id="space"></canvas></div>
+    <p class="cap">The Sun is at the centre and the rings lie in the plane of the Milky Way. Drag sideways to turn the
+      view. The cloud of dots is the 100 pc sample.</p>
+  </div>
+</div>
+
+<div class="info" id="info" aria-live="polite"></div>
+
+<section>
+  <h2>Eclipse clocks</h2>
+  <p class="lede">In both systems one star passes in front of the other once per orbit. The timing is regular
+    enough that the next eclipse can be predicted years after the last measurement. These clocks run from the
+    published timing alone.</p>
+  <div class="clocks" id="clocks"></div>
+  <p class="note">Times are in your local time. The prediction corrects for the light travel time across the
+    Earth's orbit with a simple formula that is good to a few seconds. ATLAS does not publish a schedule, so the
+    observing windows show when its southern telescopes <em>could</em> see each system (the sky is dark and the
+    target is at least 30&deg; above the horizon), not when they will. Both systems are too far south for ZTF
+    at Palomar and for the ATLAS telescopes in Hawaii.</p>
+</section>
+
+<section>
+  <h2>About the data</h2>
+  <p class="note">Nearby stars: Gaia Data Release 3, parallax above 10 milliarcseconds measured to better than
+    10 per cent, with standard quality cuts. White dwarfs are picked with a simple cut in colour and brightness,
+    so a few other faint blue objects are included. Distances of the reference systems are from Gaia parallaxes.
+    ATLAS J1138&minus;5139 is at 553 pc from its parallax. ATLAS J1013&minus;4516 has no useful parallax; its
+    700 pc comes from a model of its light and could be larger, so its position in space and its brightness here
+    are estimates. Sirius B is too close to Sirius for Gaia and is left off the colour and brightness view.
+    Timing: <a href="https://arxiv.org/abs/2601.07925">Chickles et al. 2026</a> and
+    <a href="https://arxiv.org/abs/2411.19916">Chickles et al. 2025</a>.</p>
+</section>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+'use strict';
+var D = window.NB_DATA, W = D.wd, NW = W.x.length;
+var RAD = Math.PI/180;
+function gal(l,b,d){ l*=RAD; b*=RAD; return [d*Math.cos(b)*Math.cos(l), d*Math.cos(b)*Math.sin(l), d*Math.sin(b)]; }
+
+// Named objects. mg = absolute Gaia G magnitude; c = BP-RP colour.
+var OBJ = [
+  {id:'j1013', name:'ATLAS J1013\u22124516', col:'orange', ra:153.42700, dec:-45.28244, l:276.014, b:9.187, d:700, c:-0.14, mg:10.28,
+   href:'/j1013/', mine:true, blurb:'Two white dwarfs orbiting every 8.56 minutes while one feeds the other. About 700 pc away (a model estimate).',
+   T0:60033.2044878, P:513.593303, Pd:-1.60e-12, unc:'a few seconds'},
+  {id:'j1138', name:'ATLAS J1138\u22125139', col:'pink', ra:174.54546, dec:-51.66367, l:291.532, b:9.579, d:553, c:0.094, mg:8.18,
+   href:'/j1138/', mine:true, blurb:'A 27.7-minute pair of white dwarfs and a candidate Type Ia supernova progenitor, 553 pc away.',
+   T0:60297.2822351, P:1660.92028, Pd:0, unc:'about a minute'},
+  {id:'gpcom', name:'GP Com', col:'green', ra:196.4251, dec:18.0179, l:323.5133, b:80.3148, d:72.8, c:0.021, mg:11.62,
+   blurb:'The nearest known binary of the same family (AM CVn): a 46.6-minute orbit, 73 pc away.'},
+  {id:'v396', name:'V396 Hya', col:'green', ra:198.1921, dec:-23.3593, l:309.2575, b:39.2503, d:96.5, c:0.278, mg:12.68,
+   blurb:'Another nearby AM CVn binary with a 65.1-minute orbit, 96 pc away, close to the edge of the sample.'},
+  {id:'sirb', name:'Sirius B', col:'green', ra:101.2871, dec:-16.7161, l:227.2303, b:-8.8903, d:2.64, c:null, mg:null,
+   blurb:'The nearest white dwarf, 2.6 pc away, orbiting the brightest star in the night sky.'}
+];
+OBJ.forEach(function(o){ o.xyz = gal(o.l,o.b,o.d); });
+var sel = {kind:'obj', o:OBJ[0]};   // or {kind:'wd', i:index}
+
+function C(n){ return (window.EC && EC.color(n)) || getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim(); }
+function dark(){ var b = C('bg'); var m = /^#(..)/.exec(b); return m ? parseInt(m[1],16) < 128 : false; }
+function hexrgb(h){ h=h.replace('#',''); if(h.length===3) h=h.replace(/./g,'$&$&'); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
+
+// Star colour from BP-RP, tuned for each theme.
+var STOPS = {dark:[[-0.3,'#9DB4FF'],[0,'#CAD8FF'],[0.4,'#F8F7FF'],[0.8,'#FFF1C4'],[1.2,'#FFD27A'],[1.8,'#FFA552']],
+             light:[[-0.3,'#2F5BD6'],[0,'#5B7FE0'],[0.4,'#8C93A8'],[0.8,'#C9A000'],[1.2,'#E08A00'],[1.8,'#E0601A']]};
+function starcol(c, th){
+  var s = STOPS[th], i = 0; if (c <= s[0][0]) return s[0][1]; if (c >= s[s.length-1][0]) return s[s.length-1][1];
+  while (c > s[i+1][0]) i++;
+  var a = hexrgb(s[i][1]), b = hexrgb(s[i+1][1]), t = (c - s[i][0])/(s[i+1][0]-s[i][0]);
+  return 'rgb('+Math.round(a[0]+t*(b[0]-a[0]))+','+Math.round(a[1]+t*(b[1]-a[1]))+','+Math.round(a[2]+t*(b[2]-a[2]))+')';
+}
+var WCOL = {light:[], dark:[]};
+for (var i=0;i<NW;i++){ WCOL.light.push(starcol(W.c[i],'light')); WCOL.dark.push(starcol(W.c[i],'dark')); }
+
+function fit(cv, ratio){
+  var w = cv.clientWidth, h = Math.round(w*ratio), dpr = Math.min(window.devicePixelRatio||1, 2);
+  cv.style.height = h+'px'; cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+  var g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); return {g:g,w:w,h:h};
+}
+function marker(g, x, y, col, on, label, side){
+  g.lineWidth = on ? 2.5 : 1.8; g.strokeStyle = col; g.fillStyle = col;
+  g.beginPath(); g.arc(x,y,on?8:6,0,7); g.stroke();
+  g.beginPath(); g.arc(x,y,2.2,0,7); g.fill();
+  if (label){
+    g.font = (on?'600 ':'')+'12.5px '+getComputedStyle(document.body).fontFamily; g.textBaseline='middle';
+    g.textAlign = side<0 ? 'right':'left';
+    g.lineWidth = 3.5; g.strokeStyle = C('bg'); g.strokeText(label, x+side*12, y);
+    g.fillStyle = on ? C('ink') : C('body'); g.fillText(label, x+side*12, y);
+  }
+}
+
+// ---------- colour and brightness ----------
+var cmd = document.getElementById('cmd'), cmdImg = null, cmdTheme = null, cmdGeo;
+function cmdBackdrop(){
+  var th = dark()?'dark':'light'; if (cmdImg && cmdTheme===th) return cmdImg;
+  var k = D.cmd, raw = atob(k.img), oc = document.createElement('canvas'); oc.width=k.nx; oc.height=k.ny;
+  var g = oc.getContext('2d'), im = g.createImageData(k.nx,k.ny), ink = hexrgb(C('ink'));
+  for (var j=0;j<k.nx*k.ny;j++){ var v = raw.charCodeAt(j); im.data[4*j]=ink[0]; im.data[4*j+1]=ink[1]; im.data[4*j+2]=ink[2]; im.data[4*j+3]= v ? Math.min(255, 40+v*0.9) : 0; }
+  g.putImageData(im,0,0); cmdImg = oc; cmdTheme = th; return oc;
+}
+function drawCmd(){
+  var f = fit(cmd, 0.78), g = f.g, k = D.cmd, L=46, R=10, T=10, B=38, pw=f.w-L-R, ph=f.h-T-B;
+  var X = function(c){ return L + (c-k.x0)/(k.x1-k.x0)*pw; }, Y = function(m){ return T + (m-k.y0)/(k.y1-k.y0)*ph; };
+  cmdGeo = {X:X,Y:Y};
+  g.clearRect(0,0,f.w,f.h);
+  g.strokeStyle = C('grid'); g.lineWidth = 1; g.fillStyle = C('muted'); g.font = '11.5px '+getComputedStyle(document.body).fontFamily;
+  g.textAlign='right'; g.textBaseline='middle';
+  for (var m=0;m<=16;m+=4){ g.beginPath(); g.moveTo(L,Y(m)); g.lineTo(L+pw,Y(m)); g.stroke(); g.fillText(m, L-6, Y(m)); }
+  g.textAlign='center'; g.textBaseline='top';
+  for (var c=0;c<=4;c+=1){ g.beginPath(); g.moveTo(X(c),T); g.lineTo(X(c),T+ph); g.stroke(); g.fillText(c, X(c), T+ph+5); }
+  g.imageSmoothingEnabled = true; g.drawImage(cmdBackdrop(), L, T, pw, ph);
+  g.fillStyle = C('muted'); g.fillText('colour (Gaia BP \u2212 RP):  blue \u2192 red', L+pw/2, T+ph+20);
+  g.save(); g.translate(12, T+ph/2); g.rotate(-Math.PI/2); g.textBaseline='middle'; g.fillText('true brightness (absolute G):  faint \u2190  \u2192 bright', 0, 0); g.restore();
+  g.fillStyle = C('faint'); g.font = 'italic 12px '+getComputedStyle(document.body).fontFamily; g.textAlign='left';
+  g.fillText('ordinary stars', X(1.55), Y(4.6)); g.fillText('white dwarfs', X(-0.7), Y(14.9)); g.fillText('giants', X(1.45), Y(-0.6));
+  if (sel.kind==='wd') marker(g, X(W.c[sel.i]), Y(W.m[sel.i]), C('blue'), true, 'selected', 1);
+  OBJ.forEach(function(o){ if (o.mg==null) return; var on = sel.kind==='obj' && sel.o===o;
+    marker(g, X(o.c), Y(o.mg), C(o.col), on, (o.mine||on) ? o.name : '', 1); });
+}
+cmd.addEventListener('click', function(e){
+  var r = cmd.getBoundingClientRect(), x = e.clientX-r.left, y = e.clientY-r.top, best=-1, bd=20*20, bo=null;
+  OBJ.forEach(function(o){ if(o.mg==null) return; var dx=cmdGeo.X(o.c)-x, dy=cmdGeo.Y(o.mg)-y; if (dx*dx+dy*dy<14*14) bo=o; });
+  if (bo) return pick({kind:'obj',o:bo});
+  for (var i=0;i<NW;i++){ var dx=cmdGeo.X(W.c[i])-x, dy=cmdGeo.Y(W.m[i])-y, d2=dx*dx+dy*dy; if (d2<bd){bd=d2;best=i;} }
+  if (best>=0) pick({kind:'wd',i:best});
+});
+
+// ---------- space ----------
+var space = document.getElementById('space'), yaw = -0.6, pitch = 0.7, Rmax = 1000, proj;
+function drawSpace(){
+  var f = fit(space, 0.78), g = f.g, th = dark()?'dark':'light', cx=f.w/2, cy=f.h/2, s = Math.min(f.w*0.44, f.h*0.56)/Rmax;
+  var cyw=Math.cos(yaw), syw=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
+  proj = function(x,y,z){ var X = x*cyw - y*syw, Yr = x*syw + y*cyw; return [cx + X*s, cy - (Yr*cp + z*sp)*s, Yr*sp - z*cp]; };
+  g.clearRect(0,0,f.w,f.h);
+  var rings = Rmax===100 ? [25,50,75,100] : [250,500,750,1000];
+  g.lineWidth=1; g.font='11px '+getComputedStyle(document.body).fontFamily; g.fillStyle=C('faint'); g.textAlign='left'; g.textBaseline='middle';
+  rings.forEach(function(r){ g.strokeStyle = C('line2'); g.beginPath();
+    for (var a=0;a<=72;a++){ var p = proj(r*Math.cos(a*5*RAD), r*Math.sin(a*5*RAD), 0); if(a) g.lineTo(p[0],p[1]); else g.moveTo(p[0],p[1]); }
+    g.stroke(); if (r===rings[1] || r===rings[3]){ var q = proj(0,-r,0); g.fillText(r.toLocaleString()+' pc', q[0]-14, q[1]+9); } });
+  if (Rmax>100){ g.strokeStyle = C('hi'); g.lineWidth=1.5; g.beginPath();
+    for (var a=0;a<=72;a++){ var p = proj(100*Math.cos(a*5*RAD), 100*Math.sin(a*5*RAD), 0); if(a) g.lineTo(p[0],p[1]); else g.moveTo(p[0],p[1]); } g.stroke(); }
+  var gc = proj(Rmax*1.02,0,0), g0 = proj(Rmax*0.86,0,0);
+  g.strokeStyle=C('muted'); g.lineWidth=1.2; g.beginPath(); g.moveTo(g0[0],g0[1]); g.lineTo(gc[0],gc[1]); g.stroke();
+  g.fillStyle=C('muted'); g.textAlign = gc[0]>cx ? 'right':'left'; g.fillText('to Galactic centre', gc[0], gc[1] + (gc[1]>cy ? 12 : -12));
+  var col = WCOL[th], ps = Rmax===100 ? 1.6 : 1.1; g.globalAlpha = Rmax===100 ? 0.75 : 0.55;
+  for (var i=0;i<NW;i++){ var p = proj(W.x[i],W.y[i],W.z[i]); g.fillStyle = col[i]; g.fillRect(p[0]-ps/2,p[1]-ps/2,ps,ps); }
+  g.globalAlpha = 1;
+  g.fillStyle = C('hi'); g.beginPath(); g.arc(cx,cy,4,0,7); g.fill();
+  g.fillStyle=C('ink'); g.font='600 12px '+getComputedStyle(document.body).fontFamily; if (Rmax===100){ g.textAlign='left'; g.fillText('Sun', cx+7, cy+10); } else { g.textAlign='center'; g.fillText('Sun and the 100 pc sample', cx, cy-100*s-12); }
+  function stalk(v, colr){ var a = proj(v[0],v[1],v[2]), b = proj(v[0],v[1],0); g.strokeStyle=colr; g.globalAlpha=.6; g.setLineDash([3,3]); g.lineWidth=1;
+    g.beginPath(); g.moveTo(a[0],a[1]); g.lineTo(b[0],b[1]); g.stroke(); g.setLineDash([]); g.globalAlpha=1; return a; }
+  OBJ.forEach(function(o){ if (o.d > Rmax*1.05) return; if (Rmax>100 && !o.mine && !(sel.kind==='obj'&&sel.o===o)) return;
+    var on = sel.kind==='obj' && sel.o===o, a = stalk(o.xyz, C(o.col));
+    marker(g, a[0], a[1], C(o.col), on, (o.mine||on||Rmax===100) ? o.name : '', Rmax>100 ? (o.id==='j1013' ? -1 : 1) : (a[0]>cx*1.25 ? -1 : 1)); });
+  if (sel.kind==='wd'){ var i = sel.i, a = stalk([W.x[i],W.y[i],W.z[i]], C('blue')); marker(g, a[0], a[1], C('blue'), true, Rmax===100?'selected':'', 1); }
+  if (Rmax===100){ var hid = OBJ.filter(function(o){return o.mine;}); g.fillStyle=C('muted'); g.font='12px '+getComputedStyle(document.body).fontFamily; g.textAlign='left';
+    g.fillText('J1013 and J1138 are 5 to 7 times farther out: switch to 1,000 pc', 10, f.h-12); }
+}
+(function(){
+  var down = null, moved = 0;
+  space.addEventListener('pointerdown', function(e){ down = {x:e.clientX,y:e.clientY,yaw:yaw,pitch:pitch,touch:e.pointerType==='touch'}; moved=0; space.setPointerCapture(e.pointerId); space.style.cursor='grabbing'; });
+  space.addEventListener('pointermove', function(e){ if(!down) return; var dx=e.clientX-down.x, dy=e.clientY-down.y; moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+    yaw = down.yaw + dx*0.01; if(!down.touch) pitch = Math.max(0.05, Math.min(Math.PI/2, down.pitch + dy*0.008)); drawSpace(); });
+  function up(e){ if(!down) return; space.style.cursor='grab';
+    if (moved<5){ var r = space.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, bo=null, best=-1, bd=18*18;
+      OBJ.forEach(function(o){ var p=proj(o.xyz[0],o.xyz[1],o.xyz[2]); if((p[0]-x)*(p[0]-x)+(p[1]-y)*(p[1]-y)<14*14 && o.d<=Rmax*1.05) bo=o; });
+      if (bo) pick({kind:'obj',o:bo});
+      else if (Rmax===100){ for (var i=0;i<NW;i++){ var p=proj(W.x[i],W.y[i],W.z[i]), d2=(p[0]-x)*(p[0]-x)+(p[1]-y)*(p[1]-y); if(d2<bd){bd=d2;best=i;} } if(best>=0) pick({kind:'wd',i:best}); } }
+    down=null; }
+  space.addEventListener('pointerup', up); space.addEventListener('pointercancel', function(){ down=null; space.style.cursor='grab'; });
+})();
+document.getElementById('spaceseg').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return;
+  Rmax = +b.dataset.r; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); drawSpace(); });
+
+// ---------- sky (Aladin Lite, loaded from the CDS) ----------
+var aladin = null, selCat = null, skyMode = 'all', skySurvey = 'P/DSS2/color';
+function skyTarget(){ return sel.kind==='obj' ? [sel.o.ra, sel.o.dec] : [W.ra[sel.i], W.dec[sel.i]]; }
+function skyUpdate(){
+  if (!aladin) return; var t = skyTarget();
+  try{ selCat.removeAll(); selCat.addSources([A.source(t[0],t[1],{name:'selected'})]); }catch(e){}
+  var deep = skyMode==='zoom' && sel.kind==='obj' && sel.o.mine, want = deep ? 'CDS/P/DECaPS/DR2/color' : 'P/DSS2/color';
+  if (want!==skySurvey){ try{ aladin.setImageSurvey(want); skySurvey = want; }catch(e){} }
+  if (skyMode==='zoom'){ aladin.setFoV(deep ? 0.05 : 0.15); aladin.gotoRaDec(t[0],t[1]); } else { aladin.setFoV(330); aladin.gotoRaDec(180,0); }
+}
+function skyInit(){
+  if (!window.A) return;
+  A.init.then(function(){
+    aladin = A.aladin('#aladin', {survey:'P/DSS2/color', fov:330, projection:'AIT', target:'180 0', cooFrame:'ICRSd',
+      showReticle:false, showFrame:false, showCooGrid:false, showZoomControl:true, showFullscreenControl:false, showLayersControl:false,
+      showGotoControl:false, showProjectionControl:false, showSimbadPointerControl:false, showCooLocation:false, showFov:true, showContextMenu:false});
+    var wd = A.catalog({name:'White dwarfs within 100 pc', shape:'circle', sourceSize:3, color:'rgba(140,185,255,0.7)'}), src=[];
+    for (var i=0;i<NW;i++) src.push(A.source(W.ra[i],W.dec[i],{i:i}));
+    wd.addSources(src); aladin.addCatalog(wd);
+    var pal = {orange:'#ff9d3c', pink:'#ff7ac0', green:'#3fd39a'};
+    OBJ.forEach(function(o){ var c = A.catalog({name:o.name, shape:'circle', sourceSize:16, color:pal[o.col], displayLabel:true, labelColumn:'name', labelColor:'#ffffff', labelFont:'13px sans-serif'});
+      c.addSources([A.source(o.ra,o.dec,{name:o.name, id:o.id})]); aladin.addCatalog(c); });
+    selCat = A.catalog({name:'selected', shape:'square', sourceSize:26, color:'#ffffff'}); aladin.addCatalog(selCat);
+    aladin.on('objectClicked', function(s){ if(!s || !s.data) return;
+      if (s.data.id){ var o = OBJ.filter(function(x){return x.id===s.data.id;})[0]; if(o) pick({kind:'obj',o:o}, true); }
+      else if (s.data.i!=null) pick({kind:'wd',i:+s.data.i}, true); });
+    skyUpdate();
+  });
+}
+document.getElementById('skyseg').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return;
+  skyMode = b.dataset.fov; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); skyUpdate(); });
+(function(){ var s = document.createElement('script'); s.src='https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js'; s.onload=skyInit;
+  s.onerror=function(){ document.getElementById('aladin').innerHTML='<p style="color:#ccc;padding:16px;font-size:14px">The sky viewer could not be loaded.</p>'; }; document.head.appendChild(s); })();
+
+// ---------- selection ----------
+var chips = document.getElementById('chips'), info = document.getElementById('info');
+OBJ.forEach(function(o){ var b = document.createElement('button'); b.type='button'; b.className='chip'; b.dataset.id=o.id;
+  b.innerHTML = '<i style="background:var(--'+o.col+')"></i>'+o.name; b.addEventListener('click', function(){ pick({kind:'obj',o:o}); }); chips.appendChild(b); });
+function pick(s, fromSky){
+  sel = s;
+  chips.querySelectorAll('.chip').forEach(function(b){ b.setAttribute('aria-pressed', s.kind==='obj' && s.o.id===b.dataset.id); });
+  if (s.kind==='obj'){ var o = s.o;
+    if (o.d>100 && Rmax===100) document.querySelector('#spaceseg [data-r="1000"]').click();
+    if (o.d<=100 && Rmax!==100) document.querySelector('#spaceseg [data-r="100"]').click();
+    info.innerHTML = '<b>'+o.name+'.</b> '+o.blurb+(o.href?' <a href="'+o.href+'">See the system \u2192</a>':'');
+  } else { var i = s.i, d = Math.sqrt(W.x[i]*W.x[i]+W.y[i]*W.y[i]+W.z[i]*W.z[i]);
+    if (Rmax!==100) document.querySelector('#spaceseg [data-r="100"]').click();
+    info.innerHTML = '<b>A Gaia white dwarf.</b> '+d.toFixed(0)+' pc ('+(d*3.2616).toFixed(0)+' light-years) from the Sun, at RA '+W.ra[i].toFixed(3)+'\u00b0, Dec '+W.dec[i].toFixed(3)+'\u00b0. Use Zoom in to see it on the sky.'; }
+  drawCmd(); drawSpace(); if (!fromSky || skyMode==='zoom') skyUpdate(); else { try{ var t=skyTarget(); selCat.removeAll(); selCat.addSources([A.source(t[0],t[1],{name:'selected'})]); }catch(e){} }
+}
+
+// ---------- eclipse clocks ----------
+var AU_S = 499.004784, SITES = [{n:'ATLAS Chile', lat:-30.47, lon:-70.77}, {n:'ATLAS South Africa', lat:-32.38, lon:20.81}];
+function sun(jd){ var n = jd-2451545.0, L=(280.460+0.9856474*n)*RAD, gm=(357.528+0.9856003*n)*RAD, lam = L + (1.915*Math.sin(gm)+0.020*Math.sin(2*gm))*RAD,
+  eps=(23.439-4e-7*n)*RAD, R = 1.00014-0.01671*Math.cos(gm)-0.00014*Math.cos(2*gm);
+  var x=R*Math.cos(lam), y=R*Math.cos(eps)*Math.sin(lam), z=R*Math.sin(eps)*Math.sin(lam);
+  return {x:x,y:y,z:z, ra:Math.atan2(y,x), dec:Math.asin(z/R)}; }
+function unit(o){ var a=o.ra*RAD, d=o.dec*RAD; return [Math.cos(d)*Math.cos(a), Math.cos(d)*Math.sin(a), Math.sin(d)]; }
+// seconds to add to a UTC time on Earth to get the barycentric (TDB) time of the same light
+function baryOffset(o, jd){ var s = sun(jd), u = unit(o); return 69.184 - AU_S*(s.x*u[0]+s.y*u[1]+s.z*u[2]); }
+function cycles(o, ms){ var jd = ms/864e5 + 2440587.5, dt = (jd-2400000.5-o.T0)*86400 + baryOffset(o, jd); return dt/o.P - 0.5*o.Pd*dt*dt/(o.P*o.P); }
+function alt(ra, dec, site, jd){ var gmst = (280.46061837 + 360.98564736629*(jd-2451545.0))*RAD, ha = gmst + site.lon*RAD - ra, p = site.lat*RAD;
+  return Math.asin(Math.sin(p)*Math.sin(dec) + Math.cos(p)*Math.cos(dec)*Math.cos(ha))/RAD; }
+function canSee(o, site, ms){ var jd = ms/864e5 + 2440587.5, s = sun(jd); return alt(s.ra,s.dec,site,jd) < -12 && alt(o.ra*RAD,o.dec*RAD,site,jd) > 30; }
+function nextWindow(o, site, ms){ var step=3e5, t=ms, a=null;
+  if (canSee(o,site,t)) a = t; else { for (var k=1;k<=576;k++){ if (canSee(o,site,ms+k*step)){ a = ms+k*step; break; } } }
+  if (a==null) return null; var b = a; while (canSee(o,site,b+step) && b-a<864e5) b += step; return [a,b]; }
+function hm(ms, sec){ return new Date(ms).toLocaleTimeString([], sec?{hour:'2-digit',minute:'2-digit',second:'2-digit'}:{hour:'2-digit',minute:'2-digit'}); }
+function day(ms){ var d = new Date(ms), n = new Date(); return d.toDateString()===n.toDateString() ? 'today' : d.toLocaleDateString([], {weekday:'short'}); }
+var opened = Date.now(), clocks = document.getElementById('clocks'), CL = OBJ.filter(function(o){return o.P;});
+CL.forEach(function(o){ var d = document.createElement('div'); d.className='clock'; d.id='ck-'+o.id;
+  d.innerHTML = '<h3>'+o.name+'</h3><div class="sub">one orbit takes '+(o.P/60).toFixed(2)+' minutes</div>'+
+    '<div class="sub" style="margin:0">next eclipse in</div><div class="big" data-k="cd">\u2013</div><div class="bar"><i data-k="bar" style="background:var(--'+o.col+')"></i></div>'+
+    '<dl><dt>Next eclipse</dt><dd data-k="at"></dd><dt>Orbits since you opened this page</dt><dd data-k="n"></dd>'+
+    '<dt>Prediction good to</dt><dd>'+o.unc+'</dd><dt>Could be observed</dt><dd data-k="win"></dd></dl>';
+  clocks.appendChild(d); o.el = {}; d.querySelectorAll('[data-k]').forEach(function(x){ o.el[x.dataset.k]=x; }); o.n0 = cycles(o, opened); });
+function windows(){ var now = Date.now(); CL.forEach(function(o){ var out = [];
+  SITES.forEach(function(s){ var w = nextWindow(o, s, now); if(!w) return; var n = Math.floor(cycles(o,w[1])) - Math.floor(cycles(o,w[0]));
+    out.push(s.n+': '+(w[0]<=now?'now':day(w[0])+' '+hm(w[0]))+' to '+hm(w[1])+', '+n+' eclipses'); });
+  o.el.win.innerHTML = out.length ? out.join('<br>') : 'not in the next two days'; }); }
+function tick(){ var now = Date.now(); CL.forEach(function(o){ var c = cycles(o, now), fr = c-Math.floor(c), left = (1-fr)*o.P;
+  var m = Math.floor(left/60), s = Math.floor(left%60); o.el.cd.textContent = m+':'+(s<10?'0':'')+s; o.el.bar.style.width = (fr*100).toFixed(1)+'%';
+  o.el.at.textContent = hm(now+left*1000, true); o.el.n.textContent = (c-o.n0).toFixed(o.P<600?2:3); }); }
+window.NB = {cycles:cycles, baryOffset:baryOffset, OBJ:OBJ, pick:pick, canSee:canSee, SITES:SITES};
+tick(); windows(); setInterval(tick, 1000); setInterval(windows, 6e5);
+
+function redraw(){ drawCmd(); drawSpace(); }
+document.addEventListener('ec-theme', function(){ cmdImg=null; redraw(); });
+var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(redraw, 120); });
+pick(sel);
+})();
+</script>
+</body>
+</html>
