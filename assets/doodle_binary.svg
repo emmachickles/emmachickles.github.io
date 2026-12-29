@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 6 236 108" role="img" aria-label="Cartoon of a smiling teardrop-shaped star feeding a disc around its companion">
+  <style>
+    .ink{stroke:#26221c;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .f{fill:#26221c} .w{fill:#fff}
+    @media (prefers-color-scheme:dark){ .ink{stroke:#f6f1e4} .f{fill:#f6f1e4} .w{fill:#f6f1e4} }
+  </style>
+  <defs><filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></defs>
+  <g filter="url(#wob)">
+    <path class="ink" style="fill:#f2762e" d="M112 60 q-22 -40 -58 -40 a40 40 0 1 0 0 80 q36 0 58 -40Z"/>
+    <circle class="f" cx="46" cy="52" r="3"/><circle class="f" cx="66" cy="52" r="3"/><path class="ink" d="M46 68 q10 9 21 0"/>
+    <path class="ink" d="M112 60 q14 2 24 10" stroke-dasharray="1 9"/>
+    <ellipse class="ink" style="fill:#f5b700" cx="176" cy="66" rx="42" ry="17"/><ellipse class="ink" cx="176" cy="66" rx="26" ry="9.5"/>
+    <circle class="ink w" cx="176" cy="64" r="6.5"/>
+  </g>
+</svg>
