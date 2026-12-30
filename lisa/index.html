@@ -23,6 +23,59 @@
   .note{font-size:.88rem; color:var(--muted); border-left:2px solid var(--line); padding-left:12px}
   @media (max-width:860px){ .cols.headfirst > figure{order:2} }   /* phone: heading before its figure */
   h3{font-size:.93rem; color:var(--ink); font-weight:650; margin:18px 0 8px}
+
+  /* ---- "Try it" section: canvases drawn by lab.js ---- */
+  .lab-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 14px}
+  .lab-bar span{font-size:.88rem; color:var(--muted)}
+  .lab button{font:inherit; font-size:.86rem; line-height:1.2; padding:6px 13px; min-height:34px; border:1px solid var(--line2);
+    border-radius:4px; background:var(--bg); color:var(--ink); cursor:pointer; margin:0}
+  .lab button:hover{border-color:var(--acc); color:var(--acc)}
+  .lab button:focus-visible, .lab input[type=range]:focus-visible{outline:2px solid var(--acc); outline-offset:2px}
+  .lab button.primary{border-color:var(--acc); color:var(--acc); font-weight:650; min-width:5.2em}
+  .lab-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px 30px; align-items:start;
+    grid-template-areas:"bin det" "bincap detcap" "ctl out"}
+  .lab-binf{grid-area:bin} .lab-detf{grid-area:det} .lab-bincap{grid-area:bincap} .lab-detcap{grid-area:detcap}
+  .lab-cap{font-size:.88rem; color:var(--muted); margin:-12px 0 0; max-width:none}
+  .lab-mini{display:none; font-size:.9rem; color:var(--ink); font-variant-numeric:tabular-nums; margin:6px 0 4px; max-width:none} .lab-ctl{grid-area:ctl} .lab-out{grid-area:out}
+  .lab canvas{display:block; width:100%; border:1px solid var(--line); border-radius:6px; background:var(--panel)}
+  #lab-bin{aspect-ratio:500/438} #lab-det{aspect-ratio:500/300} #lab-sig{aspect-ratio:500/130; margin-top:8px}
+  #lab-sens{aspect-ratio:500/310}
+  .lab figure{margin:0}
+  .lab-roche{font-size:.88rem; color:var(--muted); margin:8px 0 0; max-width:none; border-left:2px solid var(--line); padding-left:12px}
+  .lab-roche{min-height:3.2em}
+  @media (max-width:860px){ .lab-roche{min-height:6.4em} }
+  .lab-roche.warn{color:var(--hi); border-left-color:var(--hi)}
+  .lab-row{display:grid; grid-template-columns:1fr auto; column-gap:10px; align-items:baseline; margin:0 0 4px}
+  .lab-row label{font-size:.92rem; color:var(--ink)}
+  .lab-row label small{color:var(--muted); font-size:.84rem}
+  .lab-row label i{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:baseline}
+  .lab-row output{font-size:.92rem; color:var(--ink); font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .lab input[type=range]{grid-column:1 / -1; -webkit-appearance:none; appearance:none; width:100%; height:30px; margin:0;
+    background:transparent; cursor:pointer; touch-action:pan-y}
+  .lab input[type=range]::-webkit-slider-runnable-track{height:4px; border-radius:2px; background:var(--line2)}
+  .lab input[type=range]::-moz-range-track{height:4px; border-radius:2px; background:var(--line2)}
+  .lab input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+    background:var(--acc); border:2px solid var(--bg); margin-top:-9px}
+  .lab input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--acc); border:2px solid var(--bg)}
+  .lab-ticks{grid-column:1 / -1; position:relative; height:25px; margin:-5px 11px 0; font-size:.72rem; color:var(--muted)}
+  .lab-ticks span{position:absolute; top:0; transform:translateX(-50%); white-space:nowrap; padding-top:6px}
+  .lab-ticks span::before{content:""; position:absolute; left:50%; top:0; width:1px; height:5px; background:var(--muted)}
+  .lab-presets{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 8px}
+  .lab-verdict{font-size:.95rem; color:var(--ink); border-left:3px solid var(--line2); padding-left:12px; margin:12px 0 12px; max-width:none}
+  .lab-verdict.yes{border-left-color:var(--acc)}
+  .lab-how{margin-top:18px; font-size:.9rem; color:var(--muted)}
+  .lab-how summary{cursor:pointer; color:var(--ink); font-weight:650; font-size:.93rem; padding:6px 0}
+  .lab-how p, .lab-how li{max-width:78ch}
+  .lab-how .eq{font-variant-numeric:tabular-nums; color:var(--body); margin:0 0 6px 1.1em; text-indent:-1.1em; overflow-wrap:anywhere}
+  @media (max-width:860px){
+    .lab-grid{grid-template-columns:minmax(0,1fr); grid-template-areas:"bin" "ctl" "bincap" "det" "detcap" "out"}
+    .lab-mini{display:block} .lab-cap{margin-top:-8px}
+  }
+  @media (max-width:860px), (pointer:coarse){
+    .lab input[type=range]{height:44px}
+    .lab button{min-height:44px; padding:8px 14px; font-size:.9rem}
+    .lab-ticks{margin-top:-10px}
+  }
 </style>
 </head>
 <body>
@@ -73,6 +126,122 @@
     </table>
   </section>
 </div>
+
+<hr>
+
+<section class="lab" id="try" aria-labelledby="try-h">
+  <h2 id="try-h">Try it: a binary and its signal</h2>
+  <p>Set the two masses, the orbital period, the distance and the tilt of a pair of white dwarfs.
+    The drawings and the numbers follow. <strong>Strain</strong> is the fractional change in
+    length that a passing gravitational wave causes. The <strong>chirp mass</strong> is the
+    combination of the two masses that sets how strongly the pair radiates.</p>
+  <div class="lab-bar">
+    <button type="button" class="primary" id="lab-play" aria-pressed="false">Play</button>
+    <button type="button" id="lab-reset">Reset</button>
+    <span id="lab-status" role="status">Paused. Nothing moves until you press Play.</span>
+  </div>
+
+  <div class="lab-grid">
+    <figure class="lab-binf">
+      <canvas id="lab-bin" role="img" aria-label="Drawing of two white dwarfs orbiting their centre of mass, with spiral gravitational waves spreading outward in the plane of the orbit. The sizes of the stars and their separation follow the sliders."></canvas>
+      <p class="lab-roche" id="lab-roche"></p>
+    </figure>
+
+    <figure class="lab-detf">
+      <canvas id="lab-det" role="img" aria-label="Drawing of the LISA detector: three spacecraft at the corners of a triangle joined by laser arms 2.5 million kilometres long, with an inset showing the triangle following Earth around the Sun. When playing, the triangle stretches and squeezes in step with the wave, greatly exaggerated."></canvas>
+      <canvas id="lab-sig" role="img" aria-label="Trace of the strain against time: a sine wave for each of the two polarisations, with noisy points showing what four years of data would give."></canvas>
+    </figure>
+
+    <p class="lab-cap lab-bincap">The binary. The two discs and their separation are to scale with each other;
+        the zoom changes with the settings, so read sizes from the scale bar. The glow, the
+        colours (blue for star 1, orange for star 2) and the round shapes are added. The spiral
+        is a schematic of the waves: it turns with the orbit, its spacing follows the period and
+        its contrast follows the strain, but real wavelengths are hundreds of times the
+        separation. <span id="lab-speed"></span></p>
+    <p class="lab-cap lab-detcap">The detector and the signal. Three spacecraft, laser arms 2.5 million km long,
+        about 50 million km behind Earth on its orbit (inset, not to scale). The triangle is
+        drawn as if the wave arrived face-on to it, and the stretch is exaggerated by the factor
+        shown. Below: the two polarisations of the wave, h<sub>+</sub> (solid) and
+        h<sub>&times;</sub> (dashed). The dots show how well four years of data, averaged in
+        step with the wave, would trace h<sub>+</sub>; their scatter is set by the
+        signal-to-noise and is an illustration, not simulated data.</p>
+
+    <div class="lab-ctl" role="group" aria-label="Properties of the binary">
+      <div class="lab-row">
+        <label for="lab-m1"><i style="background:var(--blue)"></i>Mass of star 1</label><output id="lab-m1-o" for="lab-m1"></output>
+        <input type="range" id="lab-m1" min="0.15" max="1.2" step="0.01" value="0.6">
+      </div>
+      <div class="lab-row">
+        <label for="lab-m2"><i style="background:var(--orange)"></i>Mass of star 2</label><output id="lab-m2-o" for="lab-m2"></output>
+        <input type="range" id="lab-m2" min="0.15" max="1.2" step="0.01" value="0.3">
+      </div>
+      <div class="lab-row">
+        <label for="lab-p">Orbital period <small>(3 to 60 min, log scale)</small></label><output id="lab-p-o" for="lab-p"></output>
+        <input type="range" id="lab-p" min="0" max="1000" step="1" value="402">
+        <div class="lab-ticks" id="lab-ticks" aria-hidden="true"></div>
+      </div>
+      <div class="lab-row">
+        <label for="lab-d">Distance <small>(0.1 to 10 kpc, log scale)</small></label><output id="lab-d-o" for="lab-d"></output>
+        <input type="range" id="lab-d" min="0" max="1000" step="1" value="500">
+      </div>
+      <div class="lab-row">
+        <label for="lab-i">Inclination <small>(0&deg; face-on, 90&deg; edge-on)</small></label><output id="lab-i-o" for="lab-i"></output>
+        <input type="range" id="lab-i" min="0" max="90" step="1" value="60">
+      </div>
+      <p class="lab-mini" id="lab-mini" aria-hidden="true"></p>
+      <div class="lab-presets" role="group" aria-label="Example settings">
+        <button type="button" data-preset="typical">Typical double white dwarf</button>
+        <button type="button" data-preset="shortest">Shortest known period, about 5 min</button>
+        <button type="button" data-preset="heavy">Heavy and nearby</button>
+        <button type="button" data-preset="faint">Wide and far</button>
+      </div>
+      <p class="note">The marks under the period slider show only the orbital periods of
+        ATLAS J1013&minus;4516 and ATLAS J1138&minus;5139. The masses, distances and tilts here
+        are generic examples, not measurements of either system. One kiloparsec (kpc) is about
+        3,260 light-years.</p>
+    </div>
+
+    <div class="lab-out">
+      <table class="facts" aria-label="Results for the current settings">
+        <tr><th>Gravitational-wave frequency</th><td id="lab-o-f"></td></tr>
+        <tr><th>Separation</th><td id="lab-o-a"></td></tr>
+        <tr><th>Chirp mass</th><td id="lab-o-mc"></td></tr>
+        <tr><th>Strain amplitude</th><td id="lab-o-A"></td></tr>
+        <tr><th>Arm-length change</th><td id="lab-o-dl"></td></tr>
+        <tr><th>Frequency drift <small>if detached</small></th><td id="lab-o-fdot"></td></tr>
+        <tr><th>Time to merge <small>if detached</small></th><td id="lab-o-tau"></td></tr>
+        <tr><th>Signal-to-noise in 4 years</th><td id="lab-o-snr"></td></tr>
+      </table>
+      <p class="lab-verdict" id="lab-verdict" role="status"></p>
+      <figure>
+        <canvas id="lab-sens" role="img" aria-label="Plot of characteristic strain against gravitational-wave frequency, with the LISA four-year sensitivity curve and a dot for the current settings. The height of the dot above the curve is its signal-to-noise ratio."></canvas>
+        <figcaption>The dot is the binary set by the sliders; it moves as they move. Its height
+          above the curve, as a ratio, is the signal-to-noise. The bar on the frequency axis is
+          the range the period slider covers, and the two marks are the frequencies of the
+          ATLAS binaries (frequency only).</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <details class="lab-how">
+    <summary>How this is calculated</summary>
+    <p>These are estimates from standard formulas, not a simulation of the mission. With
+      <em>P</em> the orbital period, <em>m</em><sub>1</sub> and <em>m</em><sub>2</sub> the masses,
+      <em>d</em> the distance and <em>i</em> the inclination:</p>
+    <p class="eq">Frequency: <em>f</em> = 2 / <em>P</em>.</p>
+    <p class="eq">Chirp mass: <em>M</em><sub>c</sub> = (<em>m</em><sub>1</sub><em>m</em><sub>2</sub>)<sup>3/5</sup> / (<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>)<sup>1/5</sup>.</p>
+    <p class="eq">Strain amplitude: <em>A</em> = 2 (<em>G M</em><sub>c</sub>)<sup>5/3</sup> (&pi;<em>f</em>)<sup>2/3</sup> / (<em>c</em><sup>4</sup> <em>d</em>), as in Kupfer et al. 2024.</p>
+    <p class="eq">Polarisations: h<sub>+</sub> = <em>A</em> (1 + cos<sup>2</sup><em>i</em>) and h<sub>&times;</sub> = 2<em>A</em> cos <em>i</em> at their peaks, so a face-on pair gives a strain of 2<em>A</em>. Arm-length change: &Delta;<em>L</em> = h<sub>+</sub> <em>L</em> / 2 with <em>L</em> = 2.5 million km, the largest change for an arm lined up with the wave.</p>
+    <p class="eq">Frequency drift from gravitational waves alone: d<em>f</em>/d<em>t</em> = (96/5) &pi;<sup>8/3</sup> (<em>G M</em><sub>c</sub>/<em>c</em><sup>3</sup>)<sup>5/3</sup> <em>f</em><sup>11/3</sup>.</p>
+    <p class="eq">Time to merge: (5/256) (<em>G M</em><sub>c</sub>/<em>c</em><sup>3</sup>)<sup>&minus;5/3</sup> (&pi;<em>f</em>)<sup>&minus;8/3</sup>. Both of these hold only for a detached pair; mass transfer changes them, as described below for ATLAS J1013&minus;4516.</p>
+    <p class="eq">Signal-to-noise after <em>T</em> = 4 years: (S/N)<sup>2</sup> = <em>A</em><sup>2</sup> <em>T</em> [ (1 + cos<sup>2</sup><em>i</em>)<sup>2</sup> + 4 cos<sup>2</sup><em>i</em> ] / <em>S</em><sub>n</sub>(<em>f</em>). <em>S</em><sub>n</sub> is the sky- and polarisation-averaged sensitivity of Robson, Cornish &amp; Liu 2019 (their analytic fit, with their Galactic confusion noise for four years). Averaged over inclination the bracket is 16/5, which gives their averaged formula. The position on the sky is not used, so a real source can differ by a few tens of per cent. Detectable here means S/N of 7 or more.</p>
+    <p class="eq">Plot: the curve is &radic;(<em>f S</em><sub>n</sub>) and the dot is <em>A</em> &radic;(<em>f T</em>) times the square root of the bracket above, so their ratio is the S/N.</p>
+    <p class="eq">Separation from Kepler's third law: <em>a</em><sup>3</sup> = <em>G</em> (<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>) <em>P</em><sup>2</sup> / 4&pi;<sup>2</sup>.</p>
+    <p class="eq">Radii: Eggleton's formula for cold white dwarfs, as given by Verbunt &amp; Rappaport 1988. Real low-mass white dwarfs in these binaries are hot and can be larger, so mass transfer can begin at longer periods than this shows.</p>
+    <p class="eq">Roche lobe: <em>R</em><sub>L</sub>/<em>a</em> = 0.49 <em>q</em><sup>2/3</sup> / (0.6 <em>q</em><sup>2/3</sup> + ln(1 + <em>q</em><sup>1/3</sup>)), with <em>q</em> the mass of the star divided by that of its companion (Eggleton 1983).</p>
+  </details>
+</section>
+<script src="lab.js"></script>
 
 <hr>
 
